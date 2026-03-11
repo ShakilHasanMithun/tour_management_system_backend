@@ -2,18 +2,19 @@
 import { Server } from "http";
 import mongoose from "mongoose";
 import app from "./app";
+import { envVars } from "./app/config/env";
 
 let server: Server;
 
 const startServer = async () => {
   try {
     await mongoose.connect(
-      "mongodb+srv://shakil000:shakil000@cluster0.glpjidx.mongodb.net/Tour-Management-System-Backend?appName=Cluster0",
+      envVars.DB_URL,
     );
     console.log("Connect to db");
 
-    server = app.listen(5000, () => {
-      console.log("Server is listen to the port 5000");
+    server = app.listen(envVars.PORT, () => {
+      console.log(`Server is listen to the port ${envVars.PORT}`);
     });
   } catch (error) {
     console.log(error);
