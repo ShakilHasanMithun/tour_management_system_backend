@@ -19,6 +19,7 @@ export const checkAuth =
       if (!authRoles.includes(verifiedToken.role)) {
         throw new AppError(httpStatus.BAD_REQUEST,"You are not permitted to view this route!!!!",);
       }
+      req.user = verifiedToken; // use it in userController
       next();
     } catch (error) {
       next(error);
