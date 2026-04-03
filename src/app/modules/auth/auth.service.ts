@@ -30,10 +30,14 @@ const credentialLogin = async (payload: Partial<IUser>) => {
   }
 
   // here access token will generate
-  const accessToken = generateToken(jwtPayload, envVars.JWT_ACCESS_SECRET, envVars.JWT_ACCESS_EXPIRES)
+  const accessToken = generateToken(jwtPayload, envVars.JWT_ACCESS_SECRET, envVars.JWT_ACCESS_EXPIRES);
+
+  // here refresh token will generate
+  const refreshToken = generateToken(jwtPayload, envVars.JWT_REFRESH_SECRET, envVars.JWT_REFRESH_EXPIRES);
 
   return {
-    accessToken
+    accessToken,
+    refreshToken
   };
 };
 
