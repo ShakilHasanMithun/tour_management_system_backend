@@ -15,6 +15,23 @@ const createUser = catchAsync(async (req: Request, res: Response, next: NextFunc
       data: user,
     })
 })
+// !update user controller
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const updateUser = catchAsync(async (req: Request, res: Response, next: NextFunction) =>{
+  const userId = req.params.id;
+  // const token = req.headers.authorization;
+  // const verifiedToken = verifyToken(token as string, envVars.JWT_ACCESS_SECRET) as JwtPayload;
+  const verifiedToken = req.user; // আমরা checkAuth এ এই টোকেন veryfy করছি। এখানে again না করার জন্য দুই লাইন কোড replace করে নিচের এক লাইন কোড লিখছি। 
+  const payload = req.body;
+  const user = await userServices.updateUser(userId as string, payload, verifiedToken);
+
+    sendResponse(res,{
+      success: true,
+      statusCode: httpStatusCode.CREATED,
+      message: "User Updated Successfully",
+      data: user,
+    })
+})
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const getAllUsers = catchAsync(async(req: Request, res: Response, next: NextFunction) => {
@@ -31,5 +48,6 @@ const getAllUsers = catchAsync(async(req: Request, res: Response, next: NextFunc
 
 export const UserControllers = {
   createUser,
+  updateUser,
   getAllUsers, 
 };

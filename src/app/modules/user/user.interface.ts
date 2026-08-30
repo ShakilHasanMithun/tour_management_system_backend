@@ -9,7 +9,7 @@ export enum Role {
 
 
 export interface IAuthProvider {
-    provider: string; // Google, Credentials
+    provider: "Google" | "Credentials"; // Google, Credentials
     providerId: string;
 }
 
@@ -27,7 +27,7 @@ export interface IUser {
     address ?: string;
     isDeleted ?: string;
     isActive ?: IsActive;
-    isVerified ?: string;
+    isVerified ?: boolean;
     role: Role;
     auths: IAuthProvider[];
     booking ? : Types.ObjectId[]; // How many tour booking this specific user?
